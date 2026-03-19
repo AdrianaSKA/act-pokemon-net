@@ -1,0 +1,34 @@
+﻿@model ActAutonoma.Models.PokemonDetail
+
+<div class="container-fluid text-center">
+    <h1 class="text-capitalize">@Model.Name</h1>
+
+    <div class="row justify-content-center g-4 mt-3">
+        <div class="col-10 col-md-6">
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <img src="@Model.Sprites.FrontDefault" alt="@Model.Name front" class="img-thumbnail" style="max-height:180px; object-fit:contain;" />
+                <img src="@Model.Sprites.BackDefault" alt="@Model.Name back" class="img-thumbnail" style="max-height:180px; object-fit:contain;" />                
+                <img src="@Model.Sprites.FrontShiny" alt="@Model.Name front shiny" class="img-thumbnail" style="max-height:180px; object-fit:contain;" />                
+                <img src="@Model.Sprites.BackShiny" alt="@Model.Name back shiny" class="img-thumbnail" style="max-height:180px; object-fit:contain;" />
+            </div>
+        </div>
+
+        <div class="col-10 col-md-4 text-start">
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><strong>ID:</strong> @Model.Id</li>
+                <li class="list-group-item"><strong>Nombre:</strong> <span class="text-capitalize">@Model.Name</span></li>
+                <li class="list-group-item"><strong>Experiencia base:</strong> @Model.BaseExperience</li>
+                <li class="list-group-item"><strong>Altura:</strong> @Model.Height</li>
+            </ul>
+
+            <h5>Tipos</h5>
+                <div class="mb-3">
+                    @foreach (var t in Model.Types)
+                    {
+                        <span class="badge bg-secondary text-capitalize me-1">@t.Type?.Name</span>
+                    }
+                </div>
+            <a asp-controller="Pokemon" asp-action="Index" asp-route-page="@(ViewBag.Page ?? 0)" class="btn btn-outline-primary">Volver a la lista</a>
+        </div>
+    </div>
+</div>
